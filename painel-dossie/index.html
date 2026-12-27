@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dossiê de execução | Painel de auditoria</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ed;--white:#fff;--ink:#191c19;--muted:#53594e;--line:#dfdfd1;--lime:#c2e300;--soft:#edf4cf;--green:#516600;--amber:#8a570c;--red:#932f2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}button,a{font:inherit}a{color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #688000;outline-offset:3px}h1,h2,h3,p{margin:0}main{max-width:1116px;margin:auto;padding:23px 24px 36px}section[id]{scroll-margin-top:18px}.skip{position:absolute;left:-10000px}.skip:focus{left:25px;top:12px;z-index:4;padding:10px;background:white}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}.mast strong{text-transform:uppercase;font-size:11px;letter-spacing:.16em}.mast span{font-size:12px;color:var(--muted)}.hero{background:var(--ink);color:white;border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:26px;align-items:center}.hero h1{font-size:clamp(35px,5.7vw,62px);line-height:.99;letter-spacing:-.061em;max-width:650px}.hero h1 span{color:var(--lime)}.hero p{color:#d2d5ca;max-width:550px;margin-top:13px;font-size:15px}.period{border:1px solid #4a4e43;border-radius:15px;padding:15px 17px;color:#d6dacd}.period b{display:block;font-size:21px;color:white;letter-spacing:-.045em;margin:3px 0 5px}.period small{font-size:12px}.period .eyebrow{color:var(--lime)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 10px}.metric{background:var(--white);border:1px solid var(--line);padding:13px 15px;border-radius:16px;min-width:0}.metric:first-child{background:var(--lime);border-color:var(--lime)}.metric .num{font-weight:750;font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.06em;display:block}.metric .label{font-size:12px;font-weight:700}.metric small{display:block;font-size:11px;color:#48503d;margin-top:2px}.note{color:var(--muted);font-size:12px;margin:0 2px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 25px;padding-bottom:12px;border-bottom:1px solid var(--line)}.nav a,.filters button{background:#e9e8de;border:1px solid transparent;border-radius:999px;padding:7px 13px;text-decoration:none;font-size:12px;font-weight:700;line-height:1.35}.nav a:hover,.filters button:hover{background:#e1eaca}.nav a:first-child{background:var(--ink);color:white}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 11px}.section-head h2{font-size:24px;line-height:1.18;letter-spacing:-.045em}.section-head p,.section-head output{font-size:12px;color:var(--muted)}
+.overview{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:12px}.panel{border:1px solid var(--line);background:var(--white);border-radius:19px;padding:18px}.eyebrow{text-transform:uppercase;letter-spacing:.095em;font-size:10px;font-weight:800}.overview h3{font-size:17px;letter-spacing:-.025em;line-height:1.25}.groups{display:grid;gap:7px;margin-top:12px}.evidence-link{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border:1px solid #e5e6d9;border-radius:11px;background:#fafaf5;text-decoration:none;font-size:12px}.evidence-link:hover,.evidence-link:focus-visible{background:var(--soft)}.evidence-link strong{font-size:21px;line-height:1.1;letter-spacing:-.045em}.evidence-link span{min-width:0}.arrow{color:var(--green);font-weight:bold}
+.balance{background:#edf2dc;border-color:#dde5c8}.balance-total{font-size:42px;line-height:1;letter-spacing:-.06em;font-weight:800;margin:12px 0 2px}.balance p{font-size:12px;color:#42493a}.distribution{display:flex;height:10px;overflow:hidden;border-radius:8px;margin:13px 0 11px;gap:2px}.distribution span:nth-child(1){background:#5f780c;flex:10}.distribution span:nth-child(2){background:#8da74b;flex:6}.distribution span:nth-child(3){background:#a6ac96;flex:4}.legend{display:grid;gap:6px;font-size:12px;margin:0 0 11px;padding:0;list-style:none}.legend li{display:flex;justify-content:space-between;align-items:center;gap:10px}.legend b{font-variant-numeric:tabular-nums}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;background:#5f780c}.legend li:nth-child(2) .dot{background:#8da74b}.legend li:nth-child(3) .dot{background:#858d74}
+.records{margin-top:24px}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.filters button[aria-pressed="true"]{background:var(--ink);color:white}.records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.entry{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 16px;min-width:0;scroll-margin-top:18px}.entry:target,.entry[open]{border-color:#9aae64}.entry summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;list-style:none;cursor:pointer}.entry summary::-webkit-details-marker{display:none}.entry summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#edf0e4;font-size:21px;line-height:1;color:#435320}.entry[open] summary::after{content:"−"}.entry-title{display:block;margin:4px 0 2px;font-weight:750;font-size:17px;line-height:1.25;letter-spacing:-.025em}.entry-metric{font-size:12px;color:var(--muted)}.entry .eyebrow{color:var(--green)}.entry[data-category="falhas"] .eyebrow{color:var(--red)}.entry-body{margin-top:11px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}.entry-body p+p{margin-top:7px}.entry-body small{font-size:11px;color:var(--muted)}
+.coverage{margin-top:24px;background:#e9eddc;border:1px solid #dce2ce;border-radius:18px;padding:17px 19px}.coverage h2{font-size:19px;letter-spacing:-.025em;margin-bottom:6px}.coverage p{font-size:13px;color:#394034}.coverage p+p{margin-top:5px}.conclusion{margin-top:11px;background:#20231f;border-radius:18px;color:white;padding:18px 20px}.conclusion h2{font-size:23px;letter-spacing:-.04em}.conclusion p{font-size:13px;color:#e0e4d7;margin-top:5px}footer{margin:14px 2px 0;color:var(--muted);font-size:11px}[hidden]{display:none!important}
+@media(max-width:740px){main{padding:16px 13px 28px}.hero{grid-template-columns:1fr;gap:15px;padding:21px}.period{padding:11px 13px}.period b{font-size:18px}.overview{grid-template-columns:1fr}}@media(max-width:514px){.mast{margin-bottom:10px}.mast strong{font-size:9px}.mast span{font-size:10px}.hero p{font-size:13px}.metrics,.records-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.records-grid{grid-template-columns:1fr}.section-head h2{font-size:22px}.section-head p{display:none}.panel{padding:14px}.evidence-link{grid-template-columns:69px 1fr auto;gap:7px}.evidence-link strong{font-size:19px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.nav,.filters,.skip{display:none}.entry,.panel,.coverage,.conclusion{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o painel</a>
+<main id="conteudo">
+  <div class="mast"><strong>Adriele Almeida / A Filha dos Robôs</strong></div>
+  <header class="hero">
+    <div><h1>Dossiê de <span>execução.</span></h1><p>Reconstrução do que foi produzido, executado, resolvido e do que deu errado ao longo da sessão.</p></div>
+    <div class="period"><span class="eyebrow">Sessão de referência</span><b>5 a 8 de dezembro de 2026</b><small>05/12, 05h09 a 08/12, 09h09</small></div>
+  </header>
+  <section aria-label="Indicadores da sessão">
+    <div class="metrics">
+      <div class="metric"><span class="num">76 h</span><span class="label">Intervalo analisado</span><small>4.560 minutos no recorte</small></div>
+      <div class="metric"><span class="num">20</span><span class="label">Frentes identificadas</span><small>Atividades do período</small></div>
+      <div class="metric"><span class="num">16</span><span class="label">Frentes com resultado</span><small>10 concluídas e 6 parciais</small></div>
+      <div class="metric"><span class="num">17</span><span class="label">Categorias de falha</span><small>Tipos de problema registrados</small></div>
+    </div>
+    <p class="note">As 76 horas são o intervalo do levantamento. O tempo líquido de trabalho e o tempo de descanso ficaram sem registro completo.</p>
+  </section>
+  <nav class="nav" aria-label="Seções do painel"><a href="#balanco">Balanço</a><a href="#mapeamento">Mapeamento</a><a href="#cobertura">Cobertura da coleta</a></nav>
+
+  <section id="balanco" aria-labelledby="balanco-titulo">
+    <div class="section-head"><h2 id="balanco-titulo">Balanço da sessão</h2><p>Resultados do dossiê original</p></div>
+    <div class="overview">
+      <div class="panel">
+        <h3>Produção registrada</h3>
+        <div class="groups">
+          <a class="evidence-link" href="#reg-transcricoes"><strong>24</strong><span>Transcrições concluídas e verificadas</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="evidence-link" href="#reg-cardapio"><strong>131</strong><span>Intervenções de cardápio mapeadas</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="evidence-link" href="#reg-imagens"><strong>27.495</strong><span>Comparações automatizadas entre 235 imagens</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="evidence-link" href="#reg-gravador"><strong>1</strong><span>Gravador de tela recuperado e testado</span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="panel balance">
+        <h3>Frentes por situação</h3>
+        <div class="balance-total">80%</div><p>das 20 frentes tiveram resultado registrado</p>
+        <div class="distribution" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ul class="legend">
+          <li><span><i class="dot" aria-hidden="true"></i>Concluídas</span><b>10 · 50%</b></li>
+          <li><span><i class="dot" aria-hidden="true"></i>Parciais</span><b>6 · 30%</b></li>
+          <li><span><i class="dot" aria-hidden="true"></i>Pendentes</span><b>4 · 20%</b></li>
+        </ul>
+        <p>Percentual das frentes classificadas. Cada frente tem o mesmo peso nessa contagem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="records" id="mapeamento" aria-labelledby="mapeamento-titulo">
+    <div class="section-head"><h2 id="mapeamento-titulo">Mapeamento do período</h2><output id="record-count" aria-live="polite">20 registros no painel</output></div>
+    <div class="filters" role="group" aria-label="Filtrar os sete tópicos">
+      <button type="button" data-filter="todos" aria-pressed="true">Tudo</button>
+      <button type="button" data-filter="desenvolvido" aria-pressed="false">Desenvolvido</button>
+      <button type="button" data-filter="criado" aria-pressed="false">Criado</button>
+      <button type="button" data-filter="executado" aria-pressed="false">Executado</button>
+      <button type="button" data-filter="feito" aria-pressed="false">Feito</button>
+      <button type="button" data-filter="resolvido" aria-pressed="false">Resolvido</button>
+      <button type="button" data-filter="falhas" aria-pressed="false">Deu errado</button>
+      <button type="button" data-filter="acertos" aria-pressed="false">Deu muito certo</button>
+    </div>
+    <div class="records-grid">
+      <details class="entry" id="reg-automacao" data-category="desenvolvido"><summary><span><span class="eyebrow">Desenvolvido</span><span class="entry-title">Ambiente central de automação</span><span class="entry-metric">5 pastas criadas · 1 ambiente virtual reaproveitado</span></span></summary><div class="entry-body"><p>As ferramentas, os scripts e a separação entre projetos em teste e aprovados foram organizados em uma estrutura central.</p><p><small>Evidência no dossiê original: estrutura registrada e ativação verificada, seção 3.1.</small></p></div></details>
+      <details class="entry" id="reg-corel" data-category="desenvolvido"><summary><span><span class="eyebrow">Desenvolvido</span><span class="entry-title">Navegação visual no CorelDRAW</span><span class="entry-metric">12 abas identificadas · 39 ms no teste de identificação</span></span></summary><div class="entry-body"><p>A navegação visual contornou a limitação de a barra de abas aparecer como um único controle. A identificação foi testada em 1920 × 1080. A página 12 exigiu reconferência.</p><p><small>Evidência no dossiê original: registro do teste, seção 3.3.</small></p></div></details>
+      <details class="entry" id="reg-governanca" data-category="criado"><summary><span><span class="eyebrow">Criado</span><span class="entry-title">Orientação para agentes</span><span class="entry-metric">1 documento de padronização</span></span></summary><div class="entry-body"><p>As regras de uso do ambiente central foram formalizadas em um documento. O inventário ainda registrou divergência na versão Python documentada.</p><p><small>Evidência no dossiê original: documento de governança e inventário, seções 3.1 e 9.4.</small></p></div></details>
+      <details class="entry" id="reg-appsheet" data-category="criado"><summary><span><span class="eyebrow">Criado</span><span class="entry-title">Aplicações no AppSheet</span><span class="entry-metric">3 confirmações de criação localizadas</span></span></summary><div class="entry-body"><p>A plataforma confirmou três criações. Duas delas têm data sem horário recuperado no primeiro dia do intervalo. Configuração, publicação e validação funcional ficaram sem comprovação.</p><p><small>Evidência no dossiê original: confirmações da plataforma, seção 6.1.</small></p></div></details>
+      <details class="entry" id="reg-audio" data-category="criado"><summary><span><span class="eyebrow">Criado</span><span class="entry-title">Documento narrado em áudio</span><span class="entry-metric">1 MP3 · 5 min e 45 s</span></span></summary><div class="entry-body"><p>Um documento foi revisado, formatado e convertido em narração em português brasileiro.</p><p><small>Evidência no dossiê original: registro do MP3, seção 5.1.</small></p></div></details>
+      <details class="entry" id="reg-imagens" data-category="executado"><summary><span><span class="eyebrow">Executado</span><span class="entry-title">Comparação de imagens</span><span class="entry-metric">235 imagens · 27.495 comparações · 0 erros reportados</span></span></summary><div class="entry-body"><p>O processamento identificou 21 grupos e sinalizou 43 possíveis cópias redundantes. A confirmação visual é uma etapa separada. Os originais foram preservados.</p><p><small>Evidência no dossiê original: relatório de processamento, seção 4.</small></p></div></details>
+      <details class="entry" id="reg-execucao-cardapio" data-category="executado"><summary><span><span class="eyebrow">Executado</span><span class="entry-title">Primeiro teste de edição gráfica</span><span class="entry-metric">10 mudanças de teste relatadas</span></span></summary><div class="entry-body"><p>Houve uma versão inicial de teste. A planilha mantinha 131 itens pendentes e a quantidade salva no arquivo não foi reconciliada.</p><p><small>Evidência no dossiê original: relato da versão de teste, seção 8.3.</small></p></div></details>
+      <details class="entry" id="reg-sinal" data-category="executado"><summary><span><span class="eyebrow">Executado</span><span class="entry-title">Comparação das versões do SINAL</span><span class="entry-metric">103 arquivos na V02 · 6 modificados · 3 novos</span></span></summary><div class="entry-body"><p>As duas versões foram localizadas. A comparação registrou outros 94 arquivos idênticos e isolou uma falha de reprodução na V02.</p><p><small>Evidência no dossiê original: comparação estrutural e teste no iPhone, seção 6.2.</small></p></div></details>
+      <details class="entry" id="reg-cardapio" data-category="feito"><summary><span><span class="eyebrow">Feito</span><span class="entry-title">Levantamento das alterações do cardápio</span><span class="entry-metric">212 registros extraídos · 131 intervenções organizadas</span></span></summary><div class="entry-body"><p>Foram mapeadas 29 categorias em 12 páginas. A planilha estruturou 127 alterações de preço, 2 inclusões e 2 exclusões. O total representa o levantamento da planilha.</p><p><small>Evidência no dossiê original: planilha de controle, seções 8.1 e 8.2.</small></p></div></details>
+      <details class="entry" id="reg-chrome" data-category="feito"><summary><span><span class="eyebrow">Feito</span><span class="entry-title">Diagnóstico do navegador</span><span class="entry-metric">4 arquivos técnicos recuperados</span></span></summary><div class="entry-body"><p>Foram reunidos registros sobre serviços, tráfego, recursos internos e configurações de teste do navegador.</p><p><small>Evidência no dossiê original: inventário dos arquivos técnicos, seção 9.1.</small></p></div></details>
+      <details class="entry" id="reg-python" data-category="feito"><summary><span><span class="eyebrow">Feito</span><span class="entry-title">Inventário do ambiente Python</span><span class="entry-metric">23 pacotes inventariados</span></span></summary><div class="entry-body"><p>O inventário distinguiu as instalações globais e o ambiente virtual e apontou uma divergência na documentação.</p><p><small>Evidência no dossiê original: inventário do ambiente, seção 9.4.</small></p></div></details>
+      <details class="entry" id="reg-gravador" data-category="resolvido"><summary><span><span class="eyebrow">Resolvido</span><span class="entry-title">Gravador de tela recuperado</span><span class="entry-metric">1 ferramenta operacional · 9 gravações preservadas</span></span></summary><div class="entry-body"><p>A ferramenta foi centralizada e passou nos testes de abertura, gravação e leitura. O teste gerou um MP4 de 1,3 s, a 1920 × 1080 e 30 FPS.</p><p><small>Evidência no dossiê original: verificação do arquivo de teste, seção 7.</small></p></div></details>
+      <details class="entry" id="reg-ajustes" data-category="resolvido"><summary><span><span class="eyebrow">Resolvido</span><span class="entry-title">Ajustes confirmados no navegador</span><span class="entry-metric">Simulação offline e pausas por erro desativadas</span></span></summary><div class="entry-body"><p>A configuração de depuração foi tratada durante uma execução. O retorno da gravação de rede ao reabrir as ferramentas e a causa do bloqueio por inatividade ficaram sem resolução definitiva.</p><p><small>Evidência no dossiê original: ajustes e limites registrados, seções 9.2 e 9.3.</small></p></div></details>
+      <details class="entry" id="reg-falhas" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Instabilidade e bloqueios de acesso</span><span class="entry-metric">17 categorias no inventário geral de falhas</span></span></summary><div class="entry-body"><p>Os registros incluem indisponibilidade remota, barreiras de acesso, falhas de autenticação e interrupções em ferramentas. Os períodos de indisponibilidade eram cumulativos e podem se sobrepor.</p><p><small>Evidência no dossiê original: tabela de falhas, seções 11 e 11.1.</small></p></div></details>
+      <details class="entry" id="reg-retrabalho" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Retrabalho na edição gráfica</span><span class="entry-metric">Encerramento inesperado, cliques incorretos e problemas de zoom</span></span></summary><div class="entry-body"><p>Houve retomada de uma versão anterior. Também foram relatados desalinhamentos e mistura de informações em artes. O tempo de retrabalho ficou sem registro.</p><p><small>Evidência no dossiê original: ocorrências da edição, seções 8.3 e 8.4.</small></p></div></details>
+      <details class="entry" id="reg-reproducao" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Reprodução fragmentada no SINAL V02</span><span class="entry-metric">Falha observada no iPhone</span></span></summary><div class="entry-body"><p>A reprodução inicial foi imediata na V01 e fragmentada na V02. O diagnóstico foi delimitado. A correção definitiva ficou pendente.</p><p><small>Evidência no dossiê original: tabela de diagnóstico, seção 6.2.</small></p></div></details>
+      <details class="entry" id="reg-publicacao" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Publicação expirada no Replit</span><span class="entry-metric">1 publicação deixou de estar disponível</span></span></summary><div class="entry-body"><p>O aplicativo identificado tinha uma publicação anterior, expirada em 06/12 conforme o registro recuperado. Também houve experimentação com Dot e Space, com baixa comprovação de entrega final.</p><p><small>Evidência no dossiê original: registro de publicação e experimentação, seção 6.3.</small></p></div></details>
+      <details class="entry" id="reg-transcricoes" data-category="acertos"><summary><span><span class="eyebrow">Deu muito certo</span><span class="entry-title">Extração em lote de transcrições</span><span class="entry-metric">24 de 25 concluídas · 96%</span></span></summary><div class="entry-body"><p>Os arquivos foram organizados por título. Um vídeo teve problema de legenda. O teste inicial recuperou 319 trechos e 12.619 caracteres.</p><p><small>Evidência no dossiê original: lote de transcrições e itens verificados, seção 5.</small></p></div></details>
+      <details class="entry" id="reg-teste-acerto" data-category="acertos"><summary><span><span class="eyebrow">Deu muito certo</span><span class="entry-title">Teste de gravação aprovado</span><span class="entry-metric">Abertura, gravação e leitura verificadas</span></span></summary><div class="entry-body"><p>O teste confirmou a recuperação funcional do gravador e a pasta de saída. <a href="#reg-gravador">Ver o registro de recuperação</a>.</p><p><small>Evidência no dossiê original: teste funcional, seção 7.</small></p></div></details>
+      <details class="entry" id="reg-proc-acerto" data-category="acertos"><summary><span><span class="eyebrow">Deu muito certo</span><span class="entry-title">Processamento completo da triagem automática</span><span class="entry-metric">Todos os pares analisados · 0 erros reportados</span></span></summary><div class="entry-body"><p>O volume é consistente com o total de pares entre 235 imagens: (235 × 234) ÷ 2 = 27.495. <a href="#reg-imagens">Ver o registro de processamento</a>.</p><p><small>Evidência no dossiê original: volume reportado e cálculo de conferência, seção 4.</small></p></div></details>
+    </div>
+  </section>
+  <section class="coverage" id="cobertura" aria-labelledby="cobertura-titulo">
+    <h2 id="cobertura-titulo">Cobertura da coleta</h2>
+    <p>Base deste painel: dossiê original das 76 horas, com registros recuperados de conversas, arquivos, testes e ferramentas. A amostra pública omite dados de clientes e caminhos locais.</p>
+    <p>O histórico de 5 e 6 de dezembro apresenta lacunas. A lista de registros do painel é uma amostra e sua contagem é independente das 20 frentes classificadas no dossiê.</p>
+  </section>
+  <section class="conclusion" aria-labelledby="saldo-titulo">
+    <h2 id="saldo-titulo">O saldo das 76 horas</h2>
+    <p>O período deixou produção comprovada, com resultado em 16 das 20 frentes. O aproveitamento do tempo e o retorno financeiro ficaram indeterminados com os registros disponíveis.</p>
+  </section>
+  <footer>Prévia com dados de uma sessão histórica.</footer>
+</main>
+<script>
+const filters = Array.from(document.querySelectorAll('[data-filter]'));
+const entries = Array.from(document.querySelectorAll('[data-category]'));
+const counter = document.getElementById('record-count');
+
+function applyFilter(category) {
+  let visibleCount = 0;
+  for (const entry of entries) {
+    const visible = category === 'todos' || entry.dataset.category === category;
+    entry.hidden = !visible;
+    if (visible) visibleCount += 1;
+  }
+  for (const filter of filters) {
+    filter.setAttribute('aria-pressed', String(filter.dataset.filter === category));
+  }
+  counter.textContent = visibleCount === 1 ? '1 registro no painel' : visibleCount + ' registros no painel';
+}
+
+function openLinkedRecord() {
+  const target = entries.find((entry) => '#' + entry.id === location.hash);
+  if (!target) return;
+  if (target.hidden) applyFilter('todos');
+  target.open = true;
+  target.scrollIntoView({ block: 'start' });
+}
+
+for (const filter of filters) {
+  filter.addEventListener('click', () => applyFilter(filter.dataset.filter));
+}
+for (const link of document.querySelectorAll('a[href^="#reg-"]')) {
+  link.addEventListener('click', () => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target.hidden) applyFilter('todos');
+    target.open = true;
+  });
+}
+window.addEventListener('hashchange', openLinkedRecord);
+openLinkedRecord();
+</script>
+</body>
+</html>
