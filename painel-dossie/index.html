@@ -17,6 +17,9 @@
 .records{margin-top:24px}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.filters button[aria-pressed="true"]{background:var(--ink);color:white}.records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.entry{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 16px;min-width:0;scroll-margin-top:18px}.entry:target,.entry[open]{border-color:#9aae64}.entry summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;list-style:none;cursor:pointer}.entry summary::-webkit-details-marker{display:none}.entry summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#edf0e4;font-size:21px;line-height:1;color:#435320}.entry[open] summary::after{content:"−"}.entry-title{display:block;margin:4px 0 2px;font-weight:750;font-size:17px;line-height:1.25;letter-spacing:-.025em}.entry-metric{font-size:12px;color:var(--muted)}.entry .eyebrow{color:var(--green)}.entry[data-category="falhas"] .eyebrow{color:var(--red)}.entry-body{margin-top:11px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}.entry-body p+p{margin-top:7px}.entry-body small{font-size:11px;color:var(--muted)}
 .coverage{margin-top:24px;background:#e9eddc;border:1px solid #dce2ce;border-radius:18px;padding:17px 19px}.coverage h2{font-size:19px;letter-spacing:-.025em;margin-bottom:6px}.coverage p{font-size:13px;color:#394034}.coverage p+p{margin-top:5px}.conclusion{margin-top:11px;background:#20231f;border-radius:18px;color:white;padding:18px 20px}.conclusion h2{font-size:23px;letter-spacing:-.04em}.conclusion p{font-size:13px;color:#e0e4d7;margin-top:5px}footer{margin:14px 2px 0;color:var(--muted);font-size:11px}[hidden]{display:none!important}
 @media(max-width:740px){main{padding:16px 13px 28px}.hero{grid-template-columns:1fr;gap:15px;padding:21px}.period{padding:11px 13px}.period b{font-size:18px}.overview{grid-template-columns:1fr}}@media(max-width:514px){.mast{margin-bottom:10px}.mast strong{font-size:9px}.mast span{font-size:10px}.hero p{font-size:13px}.metrics,.records-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.records-grid{grid-template-columns:1fr}.section-head h2{font-size:22px}.section-head p{display:none}.panel{padding:14px}.evidence-link{grid-template-columns:69px 1fr auto;gap:7px}.evidence-link strong{font-size:19px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.nav,.filters,.skip{display:none}.entry,.panel,.coverage,.conclusion{break-inside:avoid}}
+.import-section{margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.import-section h2{font-size:20px;letter-spacing:-.035em}.import-section .note{margin:3px 0 0}.import-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.import-button,.subtle-button{border:1px solid transparent;font-weight:700;font-size:13px;border-radius:10px;padding:9px 13px}.import-button{background:var(--ink);color:white}.import-button:disabled{opacity:.6;cursor:wait}.subtle-button{background:#ecf0e0;color:var(--ink)}#import-status,.history{grid-column:1/-1}.history{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 11px;font-size:13px}.history select,#source-page{border:1px solid #a5ab98;border-radius:7px;background:white;padding:6px 8px;font:inherit;max-width:100%;color:var(--ink)}#import-status{padding:7px 10px;border-radius:8px;background:var(--soft);font-size:13px;overflow-wrap:anywhere}#import-status[data-error="true"]{background:#f9e8df;color:#8a2921}.metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.metric .num{overflow-wrap:anywhere}.metric small a{color:inherit;text-underline-offset:2px}.placeholder{margin:8px 0 0}.entry p{overflow-wrap:anywhere}.entry-body ul{padding-left:17px;margin:3px 0 8px}.entry-body li{margin:.36em 0}.entry-body li::marker{color:var(--green)}.entry.empty{padding:13px 15px}.entry.empty .entry-title{font-size:15px}.entry.empty .entry-metric{display:block}.entry-body a{color:var(--green)}#source-details{margin-top:10px;font-size:13px}#source-details summary{cursor:pointer;font-weight:700;margin-bottom:9px}#source-details label{margin-right:5px}#page-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;border-radius:8px;padding:10px;background:white;color:var(--ink);font:12px/1.6 Arial,sans-serif}.evidence-link{grid-template-columns:minmax(55px,auto) 1fr auto}.evidence-link strong{white-space:normal}.evidence-link small{white-space:nowrap;color:var(--green)}.period b,.period small,.conclusion p{overflow-wrap:anywhere}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:510px){.import-section{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.import-button,.subtle-button{min-height:42px}}
+.import-section{grid-template-columns:minmax(0,1fr) auto}.history{min-width:0}.history select{min-width:0;flex:0 1 auto}@media(max-width:510px){.import-section{grid-template-columns:minmax(0,1fr)}.history select{flex:0 1 100%}}
 </style>
 </head>
 <body>
@@ -24,49 +27,39 @@
 <main id="conteudo">
   <div class="mast"><strong>Adriele Almeida / A Filha dos Robôs</strong></div>
   <header class="hero">
-    <div><h1>Dossiê de <span>execução.</span></h1><p>Reconstrução do que foi produzido, executado, resolvido e do que deu errado ao longo da sessão.</p></div>
-    <div class="period"><span class="eyebrow">Sessão de referência</span><b>5 a 8 de dezembro de 2026</b><small>05/12, 05h09 a 08/12, 09h09</small></div>
+    <div><h1>Dossiê de <span>execução.</span></h1><p>Veja o que foi produzido e resolvido em cada período, com os números e os registros do PDF original.</p></div>
+    <div class="period"><span class="eyebrow">Período analisado</span><b id="period">Nenhum PDF importado</b><small id="period-meta"></small></div>
   </header>
-  <section aria-label="Indicadores da sessão">
-    <div class="metrics">
-      <div class="metric"><span class="num">76 h</span><span class="label">Intervalo analisado</span><small>4.560 minutos no recorte</small></div>
-      <div class="metric"><span class="num">20</span><span class="label">Frentes identificadas</span><small>Atividades do período</small></div>
-      <div class="metric"><span class="num">16</span><span class="label">Frentes com resultado</span><small>10 concluídas e 6 parciais</small></div>
-      <div class="metric"><span class="num">17</span><span class="label">Categorias de falha</span><small>Tipos de problema registrados</small></div>
-    </div>
-    <p class="note">As 76 horas são o intervalo do levantamento. O tempo líquido de trabalho e o tempo de descanso ficaram sem registro completo.</p>
+  <section class="import-section panel" id="importar" aria-labelledby="import-title">
+    <div><h2 id="import-title">Importar dossiê em PDF</h2><p class="note" id="import-note">Os arquivos são lidos no seu navegador. O histórico fica salvo neste dispositivo.</p></div>
+    <div class="import-controls"><button type="button" class="import-button" id="pick-pdf" aria-describedby="import-note">Anexar PDF</button><input type="file" id="pdf-input" accept=".pdf,application/pdf" hidden><button type="button" class="subtle-button" id="cancel" hidden>Cancelar</button></div>
+    <p id="import-status" role="status" aria-live="polite" hidden></p>
+    <div class="history" id="history" hidden><label for="report-select">Dossiês neste dispositivo</label><select id="report-select"></select><button class="subtle-button" type="button" id="remove-report">Remover do histórico</button></div>
   </section>
-  <nav class="nav" aria-label="Seções do painel"><a href="#balanco">Balanço</a><a href="#mapeamento">Mapeamento</a><a href="#cobertura">Cobertura da coleta</a></nav>
+
+  <section aria-label="Indicadores do período">
+    <div class="metrics" id="metrics">
+      <div class="metric"><span class="num" data-value="window">—</span><span class="label">Intervalo analisado</span><small data-source="window">Sem dados</small></div>
+      <div class="metric"><span class="num" data-value="work">—</span><span class="label">Tempo de trabalho</span><small data-source="work">Sem dados</small></div>
+      <div class="metric"><span class="num" data-value="rest">—</span><span class="label">Tempo de descanso</span><small data-source="rest">Sem dados</small></div>
+      <div class="metric"><span class="num" data-value="fronts">—</span><span class="label">Frentes identificadas</span><small data-source="fronts">Sem dados</small></div>
+      <div class="metric"><span class="num" data-value="results">—</span><span class="label">Frentes com resultado</span><small data-source="results">Sem dados</small></div>
+      <div class="metric"><span class="num" data-value="failures">—</span><span class="label">Categorias de falha</span><small data-source="failures">Sem dados</small></div>
+    </div>
+  </section>
+  <nav class="nav" aria-label="Seções do painel"><a href="#balanco">Balanço</a><a href="#mapeamento">Mapeamento</a><a href="#fonte">Fonte do levantamento</a></nav>
 
   <section id="balanco" aria-labelledby="balanco-titulo">
-    <div class="section-head"><h2 id="balanco-titulo">Balanço da sessão</h2><p>Resultados do dossiê original</p></div>
+    <div class="section-head"><h2 id="balanco-titulo">Balanço da sessão</h2></div>
     <div class="overview">
-      <div class="panel">
-        <h3>Produção registrada</h3>
-        <div class="groups">
-          <a class="evidence-link" href="#reg-transcricoes"><strong>24</strong><span>Transcrições concluídas e verificadas</span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="evidence-link" href="#reg-cardapio"><strong>131</strong><span>Intervenções de cardápio mapeadas</span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="evidence-link" href="#reg-imagens"><strong>27.495</strong><span>Comparações automatizadas entre 235 imagens</span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="evidence-link" href="#reg-gravador"><strong>1</strong><span>Gravador de tela recuperado e testado</span><span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="panel balance">
-        <h3>Frentes por situação</h3>
-        <div class="balance-total">80%</div><p>das 20 frentes tiveram resultado registrado</p>
-        <div class="distribution" aria-hidden="true"><span></span><span></span><span></span></div>
-        <ul class="legend">
-          <li><span><i class="dot" aria-hidden="true"></i>Concluídas</span><b>10 · 50%</b></li>
-          <li><span><i class="dot" aria-hidden="true"></i>Parciais</span><b>6 · 30%</b></li>
-          <li><span><i class="dot" aria-hidden="true"></i>Pendentes</span><b>4 · 20%</b></li>
-        </ul>
-        <p>Percentual das frentes classificadas. Cada frente tem o mesmo peso nessa contagem.</p>
-      </div>
+      <div class="panel"><h3>Produção registrada</h3><p class="note placeholder" id="evidence-note">Os indicadores extraídos do PDF aparecem aqui.</p><div class="groups" id="evidence-list"></div></div>
+      <div class="panel balance"><h3>Frentes por situação</h3><div class="balance-total" id="ratio">—</div><p id="ratio-text">Aguardando dados do PDF.</p><div class="distribution" id="distribution" hidden aria-hidden="true"><span></span><span></span><span></span></div><ul class="legend" id="legend"><li><span><i class="dot" aria-hidden="true"></i>Concluídas</span><b>—</b></li><li><span><i class="dot" aria-hidden="true"></i>Parciais</span><b>—</b></li><li><span><i class="dot" aria-hidden="true"></i>Pendentes</span><b>—</b></li></ul></div>
     </div>
   </section>
 
   <section class="records" id="mapeamento" aria-labelledby="mapeamento-titulo">
-    <div class="section-head"><h2 id="mapeamento-titulo">Mapeamento do período</h2><output id="record-count" aria-live="polite">20 registros no painel</output></div>
-    <div class="filters" role="group" aria-label="Filtrar os sete tópicos">
+    <div class="section-head"><h2 id="mapeamento-titulo">Mapeamento do período</h2><output id="record-count" aria-live="polite"></output></div>
+    <div class="filters" role="group" aria-label="Filtrar registros">
       <button type="button" data-filter="todos" aria-pressed="true">Tudo</button>
       <button type="button" data-filter="desenvolvido" aria-pressed="false">Desenvolvido</button>
       <button type="button" data-filter="criado" aria-pressed="false">Criado</button>
@@ -76,78 +69,578 @@
       <button type="button" data-filter="falhas" aria-pressed="false">Deu errado</button>
       <button type="button" data-filter="acertos" aria-pressed="false">Deu muito certo</button>
     </div>
-    <div class="records-grid">
-      <details class="entry" id="reg-automacao" data-category="desenvolvido"><summary><span><span class="eyebrow">Desenvolvido</span><span class="entry-title">Ambiente central de automação</span><span class="entry-metric">5 pastas criadas · 1 ambiente virtual reaproveitado</span></span></summary><div class="entry-body"><p>As ferramentas, os scripts e a separação entre projetos em teste e aprovados foram organizados em uma estrutura central.</p><p><small>Evidência no dossiê original: estrutura registrada e ativação verificada, seção 3.1.</small></p></div></details>
-      <details class="entry" id="reg-corel" data-category="desenvolvido"><summary><span><span class="eyebrow">Desenvolvido</span><span class="entry-title">Navegação visual no CorelDRAW</span><span class="entry-metric">12 abas identificadas · 39 ms no teste de identificação</span></span></summary><div class="entry-body"><p>A navegação visual contornou a limitação de a barra de abas aparecer como um único controle. A identificação foi testada em 1920 × 1080. A página 12 exigiu reconferência.</p><p><small>Evidência no dossiê original: registro do teste, seção 3.3.</small></p></div></details>
-      <details class="entry" id="reg-governanca" data-category="criado"><summary><span><span class="eyebrow">Criado</span><span class="entry-title">Orientação para agentes</span><span class="entry-metric">1 documento de padronização</span></span></summary><div class="entry-body"><p>As regras de uso do ambiente central foram formalizadas em um documento. O inventário ainda registrou divergência na versão Python documentada.</p><p><small>Evidência no dossiê original: documento de governança e inventário, seções 3.1 e 9.4.</small></p></div></details>
-      <details class="entry" id="reg-appsheet" data-category="criado"><summary><span><span class="eyebrow">Criado</span><span class="entry-title">Aplicações no AppSheet</span><span class="entry-metric">3 confirmações de criação localizadas</span></span></summary><div class="entry-body"><p>A plataforma confirmou três criações. Duas delas têm data sem horário recuperado no primeiro dia do intervalo. Configuração, publicação e validação funcional ficaram sem comprovação.</p><p><small>Evidência no dossiê original: confirmações da plataforma, seção 6.1.</small></p></div></details>
-      <details class="entry" id="reg-audio" data-category="criado"><summary><span><span class="eyebrow">Criado</span><span class="entry-title">Documento narrado em áudio</span><span class="entry-metric">1 MP3 · 5 min e 45 s</span></span></summary><div class="entry-body"><p>Um documento foi revisado, formatado e convertido em narração em português brasileiro.</p><p><small>Evidência no dossiê original: registro do MP3, seção 5.1.</small></p></div></details>
-      <details class="entry" id="reg-imagens" data-category="executado"><summary><span><span class="eyebrow">Executado</span><span class="entry-title">Comparação de imagens</span><span class="entry-metric">235 imagens · 27.495 comparações · 0 erros reportados</span></span></summary><div class="entry-body"><p>O processamento identificou 21 grupos e sinalizou 43 possíveis cópias redundantes. A confirmação visual é uma etapa separada. Os originais foram preservados.</p><p><small>Evidência no dossiê original: relatório de processamento, seção 4.</small></p></div></details>
-      <details class="entry" id="reg-execucao-cardapio" data-category="executado"><summary><span><span class="eyebrow">Executado</span><span class="entry-title">Primeiro teste de edição gráfica</span><span class="entry-metric">10 mudanças de teste relatadas</span></span></summary><div class="entry-body"><p>Houve uma versão inicial de teste. A planilha mantinha 131 itens pendentes e a quantidade salva no arquivo não foi reconciliada.</p><p><small>Evidência no dossiê original: relato da versão de teste, seção 8.3.</small></p></div></details>
-      <details class="entry" id="reg-sinal" data-category="executado"><summary><span><span class="eyebrow">Executado</span><span class="entry-title">Comparação das versões do SINAL</span><span class="entry-metric">103 arquivos na V02 · 6 modificados · 3 novos</span></span></summary><div class="entry-body"><p>As duas versões foram localizadas. A comparação registrou outros 94 arquivos idênticos e isolou uma falha de reprodução na V02.</p><p><small>Evidência no dossiê original: comparação estrutural e teste no iPhone, seção 6.2.</small></p></div></details>
-      <details class="entry" id="reg-cardapio" data-category="feito"><summary><span><span class="eyebrow">Feito</span><span class="entry-title">Levantamento das alterações do cardápio</span><span class="entry-metric">212 registros extraídos · 131 intervenções organizadas</span></span></summary><div class="entry-body"><p>Foram mapeadas 29 categorias em 12 páginas. A planilha estruturou 127 alterações de preço, 2 inclusões e 2 exclusões. O total representa o levantamento da planilha.</p><p><small>Evidência no dossiê original: planilha de controle, seções 8.1 e 8.2.</small></p></div></details>
-      <details class="entry" id="reg-chrome" data-category="feito"><summary><span><span class="eyebrow">Feito</span><span class="entry-title">Diagnóstico do navegador</span><span class="entry-metric">4 arquivos técnicos recuperados</span></span></summary><div class="entry-body"><p>Foram reunidos registros sobre serviços, tráfego, recursos internos e configurações de teste do navegador.</p><p><small>Evidência no dossiê original: inventário dos arquivos técnicos, seção 9.1.</small></p></div></details>
-      <details class="entry" id="reg-python" data-category="feito"><summary><span><span class="eyebrow">Feito</span><span class="entry-title">Inventário do ambiente Python</span><span class="entry-metric">23 pacotes inventariados</span></span></summary><div class="entry-body"><p>O inventário distinguiu as instalações globais e o ambiente virtual e apontou uma divergência na documentação.</p><p><small>Evidência no dossiê original: inventário do ambiente, seção 9.4.</small></p></div></details>
-      <details class="entry" id="reg-gravador" data-category="resolvido"><summary><span><span class="eyebrow">Resolvido</span><span class="entry-title">Gravador de tela recuperado</span><span class="entry-metric">1 ferramenta operacional · 9 gravações preservadas</span></span></summary><div class="entry-body"><p>A ferramenta foi centralizada e passou nos testes de abertura, gravação e leitura. O teste gerou um MP4 de 1,3 s, a 1920 × 1080 e 30 FPS.</p><p><small>Evidência no dossiê original: verificação do arquivo de teste, seção 7.</small></p></div></details>
-      <details class="entry" id="reg-ajustes" data-category="resolvido"><summary><span><span class="eyebrow">Resolvido</span><span class="entry-title">Ajustes confirmados no navegador</span><span class="entry-metric">Simulação offline e pausas por erro desativadas</span></span></summary><div class="entry-body"><p>A configuração de depuração foi tratada durante uma execução. O retorno da gravação de rede ao reabrir as ferramentas e a causa do bloqueio por inatividade ficaram sem resolução definitiva.</p><p><small>Evidência no dossiê original: ajustes e limites registrados, seções 9.2 e 9.3.</small></p></div></details>
-      <details class="entry" id="reg-falhas" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Instabilidade e bloqueios de acesso</span><span class="entry-metric">17 categorias no inventário geral de falhas</span></span></summary><div class="entry-body"><p>Os registros incluem indisponibilidade remota, barreiras de acesso, falhas de autenticação e interrupções em ferramentas. Os períodos de indisponibilidade eram cumulativos e podem se sobrepor.</p><p><small>Evidência no dossiê original: tabela de falhas, seções 11 e 11.1.</small></p></div></details>
-      <details class="entry" id="reg-retrabalho" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Retrabalho na edição gráfica</span><span class="entry-metric">Encerramento inesperado, cliques incorretos e problemas de zoom</span></span></summary><div class="entry-body"><p>Houve retomada de uma versão anterior. Também foram relatados desalinhamentos e mistura de informações em artes. O tempo de retrabalho ficou sem registro.</p><p><small>Evidência no dossiê original: ocorrências da edição, seções 8.3 e 8.4.</small></p></div></details>
-      <details class="entry" id="reg-reproducao" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Reprodução fragmentada no SINAL V02</span><span class="entry-metric">Falha observada no iPhone</span></span></summary><div class="entry-body"><p>A reprodução inicial foi imediata na V01 e fragmentada na V02. O diagnóstico foi delimitado. A correção definitiva ficou pendente.</p><p><small>Evidência no dossiê original: tabela de diagnóstico, seção 6.2.</small></p></div></details>
-      <details class="entry" id="reg-publicacao" data-category="falhas"><summary><span><span class="eyebrow">Deu errado</span><span class="entry-title">Publicação expirada no Replit</span><span class="entry-metric">1 publicação deixou de estar disponível</span></span></summary><div class="entry-body"><p>O aplicativo identificado tinha uma publicação anterior, expirada em 06/12 conforme o registro recuperado. Também houve experimentação com Dot e Space, com baixa comprovação de entrega final.</p><p><small>Evidência no dossiê original: registro de publicação e experimentação, seção 6.3.</small></p></div></details>
-      <details class="entry" id="reg-transcricoes" data-category="acertos"><summary><span><span class="eyebrow">Deu muito certo</span><span class="entry-title">Extração em lote de transcrições</span><span class="entry-metric">24 de 25 concluídas · 96%</span></span></summary><div class="entry-body"><p>Os arquivos foram organizados por título. Um vídeo teve problema de legenda. O teste inicial recuperou 319 trechos e 12.619 caracteres.</p><p><small>Evidência no dossiê original: lote de transcrições e itens verificados, seção 5.</small></p></div></details>
-      <details class="entry" id="reg-teste-acerto" data-category="acertos"><summary><span><span class="eyebrow">Deu muito certo</span><span class="entry-title">Teste de gravação aprovado</span><span class="entry-metric">Abertura, gravação e leitura verificadas</span></span></summary><div class="entry-body"><p>O teste confirmou a recuperação funcional do gravador e a pasta de saída. <a href="#reg-gravador">Ver o registro de recuperação</a>.</p><p><small>Evidência no dossiê original: teste funcional, seção 7.</small></p></div></details>
-      <details class="entry" id="reg-proc-acerto" data-category="acertos"><summary><span><span class="eyebrow">Deu muito certo</span><span class="entry-title">Processamento completo da triagem automática</span><span class="entry-metric">Todos os pares analisados · 0 erros reportados</span></span></summary><div class="entry-body"><p>O volume é consistente com o total de pares entre 235 imagens: (235 × 234) ÷ 2 = 27.495. <a href="#reg-imagens">Ver o registro de processamento</a>.</p><p><small>Evidência no dossiê original: volume reportado e cálculo de conferência, seção 4.</small></p></div></details>
-    </div>
+    <div class="records-grid" id="records-grid"></div>
   </section>
-  <section class="coverage" id="cobertura" aria-labelledby="cobertura-titulo">
-    <h2 id="cobertura-titulo">Cobertura da coleta</h2>
-    <p>Base deste painel: dossiê original das 76 horas, com registros recuperados de conversas, arquivos, testes e ferramentas. A amostra pública omite dados de clientes e caminhos locais.</p>
-    <p>O histórico de 5 e 6 de dezembro apresenta lacunas. A lista de registros do painel é uma amostra e sua contagem é independente das 20 frentes classificadas no dossiê.</p>
+  <section class="coverage" id="fonte" aria-labelledby="fonte-titulo">
+    <h2 id="fonte-titulo">Fonte do levantamento</h2><p id="source-note">Após a importação, você pode conferir o texto extraído e comparar com o PDF.</p>
+    <details id="source-details" hidden><summary>Consultar texto por página</summary><label for="source-page">Página</label><select id="source-page"></select><pre id="page-text" tabindex="0"></pre></details>
   </section>
-  <section class="conclusion" aria-labelledby="saldo-titulo">
-    <h2 id="saldo-titulo">O saldo das 76 horas</h2>
-    <p>O período deixou produção comprovada, com resultado em 16 das 20 frentes. O aproveitamento do tempo e o retorno financeiro ficaram indeterminados com os registros disponíveis.</p>
-  </section>
-  <footer>Prévia com dados de uma sessão histórica.</footer>
+  <section class="conclusion" aria-labelledby="saldo-titulo"><h2 id="saldo-titulo">Saldo do período</h2><p id="conclusion">A síntese aparece quando estiver registrada no dossiê.</p></section>
 </main>
 <script>
-const filters = Array.from(document.querySelectorAll('[data-filter]'));
-const entries = Array.from(document.querySelectorAll('[data-category]'));
-const counter = document.getElementById('record-count');
+const categories = {
+  desenvolvido:'Desenvolvido', criado:'Criado', executado:'Executado', feito:'Feito',
+  resolvido:'Resolvido', falhas:'Deu errado', acertos:'Deu muito certo'
+};
 
-function applyFilter(category) {
-  let visibleCount = 0;
-  for (const entry of entries) {
-    const visible = category === 'todos' || entry.dataset.category === category;
-    entry.hidden = !visible;
-    if (visible) visibleCount += 1;
+const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const clean = value => value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/\s+/g, ' ').trim();
+const digits = '(?:\\d{1,3}(?:[. ]\\d{3})+|\\d+)';
+const duration = '(?:' + digits + '(?:,\\d+)?\\s*(?:horas?|h)(?:\\s*(?:e\\s*)?\\d+\\s*(?:min(?:utos?)?)?)?|' + digits + '\\s*(?:minutos?|min))';
+const tidyDuration = text => clean(text).replace(/\s*horas?\b|\s*h\b/gi, ' h').replace(/\s*minutos?\b/gi, ' min');
+const numeric = text => Number(text.replace(/[. ]/g, ''));
+
+function pageRows(page, content) {
+  const rows = [];
+  for (const item of content.items) {
+    if (!item.str || !item.str.trim() || !item.transform) continue;
+    const [, , , , x, y] = item.transform;
+    const height = Math.abs(item.height) || 10;
+    let row = rows.find(candidate => Math.abs(candidate.y - y) <= Math.max(2.5, Math.min(height, candidate.height) * .35));
+    if (!row) {
+      row = { y, height, atoms: [] };
+      rows.push(row);
+    }
+    row.atoms.push({ x, end: x + item.width, text: item.str });
   }
-  for (const filter of filters) {
-    filter.setAttribute('aria-pressed', String(filter.dataset.filter === category));
+  return rows.sort((a,b) => b.y-a.y).map(row => {
+    const cells = [];
+    for (const atom of row.atoms.sort((a,b) => a.x-b.x)) {
+      const previous = cells.at(-1);
+      const gap = previous ? atom.x - previous.end : Infinity;
+      if (!previous || gap > Math.max(13, row.height * 1.05)) cells.push({...atom});
+      else {
+        const bothWords = /[\p{L}\p{N}]$/u.test(previous.text) && /^[\p{L}\p{N}]/u.test(atom.text);
+        previous.text += (gap > .7 || bothWords && gap > .15 ? ' ' : '') + atom.text;
+        previous.end = atom.end;
+      }
+    }
+    return { page, cells:cells.map(cell => ({ x:cell.x, text:clean(cell.text) })), text:cells.map(cell=>clean(cell.text)).join('  ') };
+  }).filter(row => row.text && !/^\d+\s*\/\s*\d+$/.test(row.text));
+}
+
+function fromOcr(page, text) {
+  return text.split(/\r?\n/).map(clean).filter(Boolean).map(text=>({page,text,cells:[{x:0,text}]}));
+}
+
+const metricRules = {
+  window:{label:'horas no intervalo|intervalo analisado|dura[cç][aã]o (?:da sess[aã]o|do intervalo)|per[ií]odo analisado',value:duration},
+  work:{label:'tempo (?:l[ií]quido )?(?:de trabalho|trabalhado)|horas (?:l[ií]quidas )?trabalhadas',value:duration},
+  rest:{label:'tempo (?:de )?(?:descanso|pausas?)|horas (?:de )?descanso',value:duration},
+  fronts:{label:'frentes (?:de trabalho )?identificadas|frentes (?:distintas )?(?:de trabalho|identificadas)',value:digits},
+  results:{label:'frentes com (?:algum )?resultados?',value:digits},
+  failures:{label:'categorias de falhas?|tipos de falhas?',value:digits},
+  complete:{label:'conclu[ií]das?|finalizadas?',value:digits},
+  partial:{label:'parciais|em andamento',value:digits},
+  pending:{label:'pendentes?',value:digits}
+};
+
+function metric(rows, rule, key) {
+  const labelTest = new RegExp('^(?:' + rule.label + ')$', 'i');
+  const lead = new RegExp('^(' + rule.value + ')(?![\\d%])\\s+(?:' + rule.label + ')(?:[ .,:]|$)', 'i');
+  const tail = new RegExp('^(?:' + rule.label + ')(?:\\s*[:=–—-]\\s*|\\s+)(' + rule.value + ')(?![\\d%])(?:\\s|[.,;]|$)', 'i');
+  const valueOnly = new RegExp('^' + rule.value + '$','i');
+  const order = Array.from({length:rows.length}, (_, i)=>i);
+  if (['complete','partial','pending','fronts','results','failures'].includes(key)) order.reverse();
+  for (const i of order) {
+    const row = rows[i];
+    const candidates = row.cells.map(x=>x.text);
+    for (const text of candidates) {
+      const match = text.match(lead) || text.match(tail);
+      if (match && !text.slice(0,match[0].length+1).includes('%')) return {raw:match[1], page:row.page};
+    }
+    for (const cell of row.cells) {
+      if (!labelTest.test(cell.text)) continue;
+      const nearby = [rows[i+1],rows[i-1]].filter(next=>next && next.page === row.page);
+      for (const next of nearby) {
+        const matching = next.cells.find(v=>Math.abs(v.x-cell.x)<42 && valueOnly.test(v.text));
+        if (matching) return {raw:matching.text,page:row.page};
+      }
+    }
   }
-  counter.textContent = visibleCount === 1 ? '1 registro no painel' : visibleCount + ' registros no painel';
+  if (key==='window') {
+    for (const row of rows.slice(0,65)) {
+      const match = row.text.match(new RegExp('(?:reconstru[cç][aã]o das [uú]ltimas|[uú]ltimas|auditoria operacional\\s*[–—-])\\s*(' + duration + ')','i'));
+      if (match) return {raw:match[1],page:row.page};
+    }
+  }
+  return null;
 }
 
-function openLinkedRecord() {
-  const target = entries.find((entry) => '#' + entry.id === location.hash);
-  if (!target) return;
-  if (target.hidden) applyFilter('todos');
-  target.open = true;
-  target.scrollIntoView({ block: 'start' });
+function categoryFor(text) {
+  const t = fold(text);
+  if (/deu (?:muito )?certo|melhores resultados|taxa de conclusao|testes? aprovados?|taxa de sucesso|zero erros|\b0 erros|(?:^|\b)acertos\b/.test(t)) return 'acertos';
+  if (/deu errado|\bfalhas?\b|indisponibil|erro(?:s)?\b|retrabalho|travamento|reprovad|bloquead|instabilidade|interrupc/.test(t)) return 'falhas';
+  if (/resolvid|soluciona|recupera|corrigid|normaliza|desbloque/.test(t)) return 'resolvido';
+  if (/criad|\bcriacao\b|gerad[oa]s?\b|\bproducao\b|\bpublicad[oa]s?\b/.test(t)) return 'criado';
+  if (/\bexecutad|\bexecucao\b|\bprocessament|extracao|comparacao|testes?|instala|transcri[cç]/.test(t)) return 'executado';
+  if (/desenvolvi|infraestrutura|arquitetura|reestrutura|engenharia|implementa|configura/.test(t)) return 'desenvolvido';
+  if (/\bfeit[oa]s?\b|mapead|mapeamento|levantamento|inventari|diagnostic|auditori|conferid|analise|organiza/.test(t)) return 'feito';
+  return null;
 }
 
-for (const filter of filters) {
-  filter.addEventListener('click', () => applyFilter(filter.dataset.filter));
+function blocksFor(rows) {
+  const blocks = [];
+  let current = null;
+  for (const row of rows) {
+    const text = clean(row.text);
+    const heading = text.match(/^\d{1,2}(?:\.\d{1,2}){0,2}\.\s+([\p{L}][\s\S]{3,135})$/u);
+    const explicit = text.match(/^(?:o que (?:foi|deu|efetivamente deu)\s+.{3,85}|veredito|balan[cç]o (?:da sess[aã]o|do per[ií]odo)|(?:desenvolvido|criado|executado|feito|resolvido|deu errado|deu muito certo))\s*[:.]?$/i);
+    if (heading || explicit) {
+      const title = heading?.[1] || text;
+      current = {title,page:row.page,lines:[]};
+      blocks.push(current);
+    } else if (current) current.lines.push(row);
+  }
+  return blocks;
 }
-for (const link of document.querySelectorAll('a[href^="#reg-"]')) {
-  link.addEventListener('click', () => {
-    const target = document.getElementById(link.hash.slice(1));
-    if (target.hidden) applyFilter('todos');
-    target.open = true;
+
+function excerpt(lines, max=440) {
+  let text = '';
+  for (const row of lines) {
+    const segment = clean(row.text);
+    if (!segment) continue;
+    if (text.length + segment.length + 1 > max && text) break;
+    text += (text ? ' ' : '') + segment;
+  }
+  return text.length > max ? text.slice(0,max-1).trimEnd() + '…' : text;
+}
+
+function parseReport(pages) {
+  const rows = pages.flatMap(page => page.rows);
+  const stats = {};
+  for (const [key, rule] of Object.entries(metricRules)) {
+    const found = metric(rows,rule,key);
+    stats[key] = found ? {value:['work','rest','window'].includes(key) ? tidyDuration(found.raw) : numeric(found.raw), page:found.page} : null;
+  }
+  if (!stats.fronts) {
+    const count = rows.find(row=>/classifiquei\s+\d+\s+frentes|\d+\s+frentes distintas/i.test(row.text));
+    const value = count?.text.match(/(\d+)\s+frentes/i);
+    if (value) stats.fronts = {value:Number(value[1]),page:count.page};
+  }
+  if (!stats.results && stats.complete && stats.partial) stats.results = {value:stats.complete.value+stats.partial.value,page:stats.complete.page,inferred:true};
+  if (stats.fronts && stats.results && stats.results.value > stats.fronts.value) stats.results = null;
+  if (stats.fronts && stats.complete && stats.partial && stats.pending && stats.complete.value+stats.partial.value+stats.pending.value!==stats.fronts.value) {
+    stats.complete = null; stats.partial = null; stats.pending = null;
+  }
+  let period = '';
+  const first = rows.slice(0,150);
+  const periodRow = first.find(row=>/^\s*(?:per[ií]odo(?: analisado)?|intervalo|recorte)\s*[:–—-]/i.test(row.text) && /\d{1,2}[\/.-]\d{1,2}|\d{1,2}\s+de\s+[\p{L}]+/u.test(row.text));
+  if (periodRow) period = clean(periodRow.text.replace(/^.+?[:–—-]\s*/, ''));
+  else {
+    const dates = first.find(row=>/\d{1,2}\/\d{1,2}\/\d{2,4}.{1,50}(?:at[eé]| a |[–—-]).{0,20}\d{1,2}\/\d{1,2}\/\d{2,4}/i.test(row.text));
+    if (dates) period = clean(dates.text).slice(0,155);
+  }
+  const blocks = blocksFor(rows);
+  const seenRecords = new Set();
+  const records = [];
+  function add(category,title,detail,page) {
+    if (!category || !detail || records.length >= 105) return;
+    const key = fold(title + ' ' + detail.slice(0,100));
+    if (seenRecords.has(key)) return;
+    seenRecords.add(key);
+    records.push({category,title,detail,page});
+  }
+  const administrative = /^(?:dimensao do periodo|primeiros resultados quantitativos|balanco de produtividade|patrimonio operacional|avaliacao final|veredito|conclusao|saldo do periodo|cobertura|metodologia)/;
+  for (const block of blocks) {
+    if (administrative.test(fold(block.title)) || !block.lines.length) continue;
+    const category = categoryFor(block.title);
+    if (!category) continue;
+    add(category,block.title,excerpt(block.lines,400),block.page);
+  }
+  for (const row of rows) {
+    const text = clean(row.text);
+    const conditions = [
+      ['criado', /^(?:foi|foram) (?:criad[oa]s?|gerad[oa]s?|produzid[oa]s?)\b.*|^arquivo produzido\b/i],
+      ['executado',/^(?:foi|foram) (?:executad[oa]s?|realizad[oa]s?|instalad[oa]s?)\b/i],
+      ['feito',/^(?:foi|foram) (?:feito|feita|mapead[oa]s?|conferid[oa]s?|organizad[oa]s?)\b/i],
+      ['resolvido',/^(?:resultado operacional|(?:foi|foram) (?:resolvid[oa]s?|recuperad[oa]s?|corrigid[oa]s?))\b/i],
+      ['acertos',/^(?:\d+[,.]?\d*%\s+(?:de (?:conclus[aã]o|sucesso)|das frentes)|testes? (?:funcionais? )?aprovad[oa]s?)\b/i]
+    ];
+    const kind = conditions.find(([,test])=>test.test(text));
+    if (kind && text.length>=26 && records.filter(entry=>entry.category===kind[0]).length<12) {
+      const i = rows.indexOf(row);
+      const next = rows[i+1];
+      const detail = !/[.!?;]$/.test(text) && next?.page===row.page && /^[a-zà-ÿ0-9]/.test(next.text) ? text + ' ' + clean(next.text) : text;
+      add(kind[0],text.length>77 ? text.slice(0,74).replace(/\s+\S*$/,'')+'…' : text,detail,row.page);
+    }
+  }
+  if (!records.length) {
+    for (const row of rows) {
+      if (clean(row.text).length < 28) continue;
+      const prefix = row.text.match(/^([\p{L} ]{3,45})[:–—]\s*(.{14,})$/u);
+      if (prefix) add(categoryFor(prefix[1]),clean(prefix[1]),clean(prefix[2]),row.page);
+    }
+  }
+  const evidence = [];
+  const evidenceLabels = new Set();
+  const resultSection = blocks.find(block=>/^primeiros resultados quantitativos|^produ[cç][aã]o registrada|^indicadores(?: quantitativos)?$/i.test(block.title));
+  const evidenceRows = resultSection?.lines?.length ? resultSection.lines.concat(rows) : rows;
+  for (const row of evidenceRows) {
+    const text = clean(row.text);
+    const item = text.match(new RegExp('^(.{12,115}?)\\s+(' + digits + '(?:,\\d+)?%?)$'));
+    const cellPair = row.cells.length===2 && new RegExp('^' + digits + '(?:,\\d+)?%?$').test(row.cells[1].text)
+      ? [null,row.cells[0].text,row.cells[1].text] : null;
+    const leading = row.cells.length===1 ? text.match(new RegExp('^(' + digits + ')(?:\\s+)([\\p{L}].{6,100})$', 'u')) : null;
+    const match = cellPair || item || (leading ? [null,leading[2],leading[1]] : null);
+    if (!match) continue;
+    const label = clean(match[1]).replace(/[:·–—-]\s*$/,'');
+    if (!/transcri[cç]|imagens|interven[cç]|arquivos|documentos|aplicativos|testes|entregas|registros|compara[cç]|constata[cç]|pastas|medalhas|alarmes|incidentes/i.test(label)) continue;
+    if (!/[\p{L}]$/u.test(label) || /(?:p[aá]gina|relat[oó]rio)\s*$/i.test(label) || evidenceLabels.has(fold(label))) continue;
+    evidenceLabels.add(fold(label));
+    evidence.push({label,value:match[2],page:row.page});
+    if (evidence.length===80) break;
+  }
+  const verdict = blocks.find(block=>/^veredito|^saldo do per[ií]odo|^conclus[aã]o$/i.test(block.title));
+  const precise = rows.find(row=>/hip[oó]tese de produ[cç][aã]o zero|os dados comprovam produ[cç][aã]o|o saldo do per[ií]odo/i.test(row.text));
+  const conclusion = precise ? excerpt(rows.slice(rows.indexOf(precise),rows.indexOf(precise)+1),360) : verdict ? excerpt(verdict.lines.filter(row=>row.text.length>30 && /[.!?]$/.test(row.text)),330) : '';
+  const featured = evidence.filter(item=>/transcri[cç]|interven[cç]|imagens|compara[cç]|entregas/i.test(item.label));
+  const uniqueIndicators = [];
+  const seenMeasures = new Set();
+  for (const item of [...featured,...evidence]) {
+    const kind = fold(item.label).split(' ')[0] + '/' + item.value;
+    if (seenMeasures.has(kind)) continue;
+    seenMeasures.add(kind);
+    uniqueIndicators.push(item);
+    if (uniqueIndicators.length===8) break;
+  }
+  return {period,stats,records,evidence:uniqueIndicators,conclusion,pages:pages.map(p=>({number:p.number,text:p.rows.map(row=>row.text).join('\n').slice(0,30000)}))};
+}
+
+const pdfBase = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/';
+const ocrBase = 'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/';
+const storageKey = 'painel-dossie-pdf-v1';
+const localFormat = new Intl.NumberFormat('pt-BR');
+const $ = id => document.getElementById(id);
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+
+let reports = [];
+let selectedId = '';
+let activeFilter = 'todos';
+let currentImport = null;
+let pdfSupport;
+let ocrSupport;
+
+try {
+  const state = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  reports = Array.isArray(state.reports) ? state.reports.filter(item => item?.id && Array.isArray(item.pages)) : [];
+  selectedId = state.selectedId || reports[0]?.id || '';
+} catch {
+  // An unavailable or damaged history must still allow an import for this visit.
+}
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({reports,selectedId}));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function element(tag, text='', className='') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function showStatus(text, error=false) {
+  const node = $('import-status');
+  node.hidden = !text;
+  node.textContent = text;
+  node.dataset.error = String(error);
+}
+
+function openSource(page) {
+  const source = $('source-details');
+  if (!page || source.hidden) return;
+  source.open = true;
+  $('source-page').value = String(page);
+  renderSourcePage();
+  $('source-page').focus({preventScroll:true});
+  $('fonte').scrollIntoView({block:'start'});
+}
+
+function sourceLink(page, text) {
+  const link = element('a',text);
+  link.href = '#fonte';
+  link.addEventListener('click', event => { event.preventDefault(); openSource(page); });
+  return link;
+}
+
+function renderSourcePage() {
+  const report = reports.find(item=>item.id===selectedId);
+  const page = report?.pages.find(item=>item.number===Number($('source-page').value));
+  $('page-text').textContent = page?.text || 'Nenhum texto legível nesta página.';
+}
+
+function renderRecords(report) {
+  const grid = $('records-grid');
+  grid.replaceChildren();
+  for (const button of filterButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter===activeFilter));
+  }
+  const records = report?.records || [];
+  const visible = records.filter(item=>activeFilter==='todos' || item.category===activeFilter);
+  $('record-count').textContent = report ? (visible.length===1 ? '1 registro identificado' : localFormat.format(visible.length)+' registros identificados') : '';
+  if (!visible.length) {
+    for (const [category,label] of Object.entries(categories)) {
+      if (activeFilter!=='todos' && activeFilter!==category) continue;
+      const placeholder = element('article','','entry empty');
+      placeholder.append(element('span',label,'entry-title'),element('span',report ? 'Nenhum registro identificado neste tópico.' : 'Aguardando PDF.','entry-metric'));
+      grid.append(placeholder);
+    }
+    return;
+  }
+  for (const record of visible) {
+    const details = element('details','','entry');
+    details.dataset.category = record.category;
+    const summary = element('summary');
+    const heading = element('span');
+    heading.append(element('span',categories[record.category],'eyebrow'),element('span',record.title,'entry-title'),element('span','Página '+record.page,'entry-metric'));
+    summary.append(heading);
+    const body = element('div','','entry-body');
+    body.append(element('p',record.detail),sourceLink(record.page,'Conferir página '+record.page));
+    details.append(summary,body);
+    grid.append(details);
+  }
+}
+
+function render() {
+  const report = reports.find(item=>item.id===selectedId);
+  $('period').textContent = report ? report.period || 'Sem período identificado' : 'Nenhum PDF importado';
+  $('period-meta').textContent = report ? report.fileName : '';
+  const dropdown = $('report-select');
+  dropdown.replaceChildren();
+  for (const item of reports) {
+    dropdown.append(new Option(item.period ? item.period + ' · ' + item.fileName : item.fileName,item.id));
+  }
+  dropdown.value = selectedId;
+  $('history').hidden = !reports.length;
+  const stats = report?.stats || {};
+  for (const label of document.querySelectorAll('[data-value]')) {
+    const key = label.dataset.value;
+    const data = stats[key];
+    label.textContent = data ? (typeof data.value==='number' ? localFormat.format(data.value) : data.value) : '—';
+    const source = document.querySelector('[data-source="'+key+'"]');
+    source.replaceChildren();
+    if (data) source.append(sourceLink(data.page,data.inferred ? 'Soma · página '+data.page : 'Página '+data.page));
+    else source.textContent = report ? 'Sem registro identificado' : 'Sem dados';
+  }
+  const bars = [...$('distribution').children];
+  const legend = [...$('legend').querySelectorAll('b')];
+  const groups = [stats.complete,stats.partial,stats.pending];
+  for (const [index,group] of groups.entries()) {
+    legend[index].textContent = group ? localFormat.format(group.value) : '—';
+    bars[index].style.flex = group ? String(group.value) : '0';
+  }
+  $('distribution').hidden = !groups.every(Boolean) || !groups.some(x=>x?.value>0);
+  const total = stats.fronts?.value;
+  const advances = stats.results?.value;
+  const validRatio = Number.isFinite(total) && total>0 && Number.isFinite(advances) && advances<=total;
+  $('ratio').textContent = validRatio ? Math.round(advances/total*100)+'%' : '—';
+  $('ratio-text').textContent = validRatio ? 'das frentes com resultado registrado' : report ? 'Percentual indisponível nos dados identificados.' : 'Aguardando dados do PDF.';
+  const evidence = $('evidence-list');
+  evidence.replaceChildren();
+  $('evidence-note').hidden = Boolean(report?.evidence.length);
+  $('evidence-note').textContent = report ? 'Nenhum indicador de produção em formato reconhecido foi localizado.' : 'Os indicadores extraídos do PDF aparecem aqui.';
+  for (const item of report?.evidence || []) {
+    const link = sourceLink(item.page,'');
+    link.className = 'evidence-link';
+    link.append(element('strong',item.value),element('span',item.label),element('small','p. '+item.page));
+    evidence.append(link);
+  }
+  $('conclusion').textContent = report ? report.conclusion || 'Nenhuma síntese de encerramento foi identificada no documento.' : 'A síntese aparece quando estiver registrada no dossiê.';
+  $('source-details').hidden = !report;
+  $('source-details').open = false;
+  $('source-page').replaceChildren();
+  $('source-note').textContent = report ? report.pages.length+' páginas analisadas. '+(report.ocr ? 'Texto reconhecido por OCR. Confira trechos e números na página de origem.' : 'Classificação automática. Confira a redação e os valores na página de origem.') : 'Após a importação, você pode conferir o texto extraído e comparar com o PDF.';
+  for (const page of report?.pages || []) $('source-page').append(new Option('Página '+page.number,String(page.number)));
+  renderSourcePage();
+  renderRecords(report);
+}
+
+function checkAbort(signal) {
+  if (signal.aborted) throw new DOMException('Importação cancelada','AbortError');
+}
+
+function timed(promise, milliseconds, signal) {
+  return new Promise((resolve,reject)=>{
+    const stop = () => finish(reject,new DOMException('Importação cancelada','AbortError'));
+    const timer = setTimeout(()=>finish(reject,new Error('O leitor demorou para carregar. Tente novamente com internet disponível.')),milliseconds);
+    function finish(callback,value) {
+      clearTimeout(timer);
+      signal.removeEventListener('abort',stop);
+      callback(value);
+    }
+    if (signal.aborted) return stop();
+    signal.addEventListener('abort',stop,{once:true});
+    promise.then(value=>finish(resolve,value),error=>finish(reject,error));
   });
 }
-window.addEventListener('hashchange', openLinkedRecord);
-openLinkedRecord();
+
+function loadOcr() {
+  if (!ocrSupport) {
+    ocrSupport = new Promise((resolve,reject)=>{
+      const script = document.createElement('script');
+      script.src = ocrBase+'tesseract.min.js';
+      script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Leitor de imagens indisponível.'));
+      script.onerror = () => { script.remove(); reject(new Error('O leitor de PDF digitalizado não carregou.')); };
+      document.head.append(script);
+    }).catch(error=>{ocrSupport=null;throw error;});
+  }
+  return ocrSupport;
+}
+
+async function recognizeScans(doc,pages,signal) {
+  const lib = await timed(loadOcr(),22000,signal);
+  const starting = lib.createWorker('por',1,{workerPath:ocrBase+'worker.min.js'});
+  let worker;
+  try {
+    worker = await timed(starting,50000,signal);
+  } catch(error) {
+    starting.then(value=>value.terminate()).catch(()=>{});
+    throw error;
+  }
+  const stop = () => {worker.terminate().catch(()=>{});};
+  signal.addEventListener('abort',stop,{once:true});
+  try {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d',{willReadFrequently:true});
+    for (const current of pages) {
+      checkAbort(signal);
+      showStatus('Reconhecendo texto de imagem · página '+current.number+' de '+pages.length+'…');
+      const page = await doc.getPage(current.number);
+      const original = page.getViewport({scale:1});
+      const viewport = page.getViewport({scale:Math.min(3.5,1600 / Math.max(original.width,original.height))});
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await page.render({canvasContext:context,viewport}).promise;
+      const result = await timed(worker.recognize(canvas),70000,signal);
+      current.rows = fromOcr(current.number,result.data.text);
+      page.cleanup();
+    }
+    canvas.width = 0;
+    canvas.height = 0;
+  } finally {
+    signal.removeEventListener('abort',stop);
+    await worker.terminate().catch(()=>{});
+  }
+}
+
+async function readPdf(data,signal) {
+  pdfSupport ||= import(pdfBase+'pdf.min.mjs').catch(error=>{pdfSupport=null;throw error;});
+  let library;
+  try {
+    library = await timed(pdfSupport,20000,signal);
+  } catch(error) {
+    if (signal.aborted) throw error;
+    throw new Error('O leitor de PDF não carregou. Confira a conexão e tente novamente.');
+  }
+  library.GlobalWorkerOptions.workerSrc = pdfBase+'pdf.worker.min.mjs';
+  const job = library.getDocument({data,isEvalSupported:false,stopAtErrors:true,disableFontFace:true,enableXfa:false});
+  const stop = () => {job.destroy().catch(()=>{});};
+  signal.addEventListener('abort',stop,{once:true});
+  try {
+    const document = await timed(job.promise,25000,signal);
+    if (document.numPages>70) throw new Error('Este PDF tem mais de 70 páginas. Divida o documento e importe as partes.');
+    const pages = [];
+    let characters = 0;
+    for (let number=1;number<=document.numPages;number++) {
+      checkAbort(signal);
+      showStatus('Lendo página '+number+' de '+document.numPages+'…');
+      const page = await document.getPage(number);
+      const rows = pageRows(number,await page.getTextContent());
+      characters += rows.reduce((sum,row)=>sum+row.text.replace(/\s/g,'').length,0);
+      pages.push({number,rows});
+      page.cleanup();
+    }
+    let ocr = false;
+    if (characters<Math.max(12, document.numPages*6)) {
+      showStatus('PDF em imagem. Carregando reconhecimento de texto…');
+      await recognizeScans(document,pages,signal);
+      ocr = true;
+    }
+    checkAbort(signal);
+    if (!pages.some(page=>page.rows.some(row=>row.text.length>=10))) throw new Error('Não encontrei texto legível neste PDF.');
+    return {...parseReport(pages),ocr};
+  } finally {
+    signal.removeEventListener('abort',stop);
+    await job.destroy().catch(()=>{});
+  }
+}
+
+$('pick-pdf').addEventListener('click',()=>$('pdf-input').click());
+$('cancel').addEventListener('click',()=>currentImport?.abort());
+$('source-page').addEventListener('change',renderSourcePage);
+$('report-select').addEventListener('change',event=>{
+  selectedId = event.target.value;
+  activeFilter = 'todos';
+  persist();
+  showStatus('');
+  render();
+});
+$('remove-report').addEventListener('click',()=>{
+  if (!confirm('Remover este dossiê do histórico deste navegador?')) return;
+  reports = reports.filter(item=>item.id!==selectedId);
+  selectedId = reports[0]?.id || '';
+  const saved = persist();
+  render();
+  showStatus(saved ? 'Dossiê removido do histórico local.' : 'Dossiê removido desta visualização. O navegador não permitiu salvar a alteração.',!saved);
+});
+for (const button of filterButtons) button.addEventListener('click',()=>{
+  activeFilter = button.dataset.filter;
+  renderRecords(reports.find(item=>item.id===selectedId));
+});
+
+$('pdf-input').addEventListener('change',async event=>{
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || currentImport) return;
+  if (!file.name.toLowerCase().endsWith('.pdf') || (file.type && file.type!=='application/pdf' && file.type!=='application/octet-stream')) {
+    showStatus('Selecione um arquivo PDF.',true);
+    return;
+  }
+  if (file.size > 40*1024*1024) {
+    showStatus('O PDF excede 40 MB. Divida o documento e importe as partes.',true);
+    return;
+  }
+  currentImport = new AbortController();
+  const {signal} = currentImport;
+  $('pick-pdf').disabled = true;
+  $('cancel').hidden = false;
+  try {
+    showStatus('Abrindo o PDF…');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!new TextDecoder().decode(bytes.slice(0,1024)).includes('%PDF-')) throw new Error('O arquivo não tem um cabeçalho de PDF válido.');
+    const digest = crypto.subtle ? await crypto.subtle.digest('SHA-256',bytes) : null;
+    const id = digest ? Array.from(new Uint8Array(digest),value=>value.toString(16).padStart(2,'0')).join('') : [file.name,file.size,file.lastModified].join('/');
+    const previous = reports.find(item=>item.id===id);
+    if (!previous) {
+      const report = await readPdf(bytes,signal);
+      checkAbort(signal);
+      reports.unshift({...report,id,fileName:file.name});
+    }
+    selectedId = id;
+    activeFilter = 'todos';
+    const saved = persist();
+    render();
+    const note = previous ? 'Este PDF já estava no histórico. O dossiê foi aberto.' : 'PDF lido. Painel preenchido com os dados identificados.';
+    showStatus(note+(saved?'':' O armazenamento local está indisponível ou cheio. Mantenha o PDF para reimportá-lo.'),!saved);
+  } catch(error) {
+    if (signal.aborted || error.name==='AbortError') showStatus('Importação cancelada.');
+    else if (error.name==='PasswordException') showStatus('Este PDF é protegido por senha. Importe uma cópia desbloqueada.',true);
+    else showStatus(error?.name==='InvalidPDFException' ? 'O PDF está inválido ou danificado.' : (error?.message || 'Não foi possível ler este PDF.'),true);
+  } finally {
+    currentImport=null;
+    $('pick-pdf').disabled=false;
+    $('cancel').hidden=true;
+  }
+});
+
+render();
+
 </script>
 </body>
 </html>
